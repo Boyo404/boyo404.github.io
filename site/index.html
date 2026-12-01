@@ -3,48 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>Enrico Casas · Software implementation with AI coding agents</title>
 <meta name="description" content="I implement software by directing AI coding agents and design the checks their work must pass. Three public repos, each with what was and wasn't verified.">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<main>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+
+<div class="window">
+<p class="titlebar" aria-hidden="true">Enrico Casas · Home page</p>
+
+<nav class="menu" aria-label="Sections">
+<ul>
+<li><a href="#projects">Three projects</a></li>
+<li><a href="#agents">How I work with agents</a></li>
+<li><a href="#open-source">Open source</a></li>
+<li><a href="#stack">Stack and languages</a></li>
+<li><a href="#outside">Outside work</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<main id="content" class="page">
 
 <header>
+<div class="masthead">
+<svg class="mascot wave" viewBox="0 0 22 22" width="88" height="88" shape-rendering="crispEdges" role="img" aria-labelledby="olive-title">
+<title id="olive-title">A pixel-art green olive stuffed with red pepper, waving</title>
+<path fill="#4b671d" d="M14 6h1v1h-1zM15 7h1v1h-1zM15 8h1v1h-1zM15 9h1v1h-1zM15 10h1v1h-1zM15 11h1v1h-1zM15 12h1v1h-1zM15 13h1v1h-1zM15 14h1v1h-1zM15 15h1v1h-1zM14 16h2v1h-2zM7 17h1v1h-1zM14 17h1v1h-1zM8 18h2v1h-2zM12 18h2v1h-2z"/>
+<path fill="#6b8b2b" d="M7 5h2v1h-2zM13 5h2v1h-2zM8 6h2v1h-2zM12 6h2v1h-2zM6 7h1v1h-1zM8 7h7v1h-7zM6 8h1v1h-1zM8 8h7v1h-7zM6 9h1v1h-1zM8 9h7v1h-7zM6 10h1v1h-1zM9 10h4v1h-4zM14 10h1v1h-1zM6 11h2v1h-2zM9 11h4v1h-4zM14 11h1v1h-1zM6 12h1v1h-1zM8 12h6v1h-6zM6 13h3v1h-3zM10 13h2v1h-2zM13 13h2v1h-2zM6 14h4v1h-4zM12 14h3v1h-3zM6 15h9v1h-9zM6 16h8v1h-8zM8 17h6v1h-6zM10 18h2v1h-2z"/>
+<path fill="#d3e59c" d="M7 7h1v1h-1z"/>
+<path fill="#27310f" d="M9 3h4v1h-4zM7 4h2v1h-2zM13 4h2v1h-2zM6 5h1v1h-1zM15 5h1v1h-1zM6 6h1v1h-1zM15 6h1v1h-1zM5 7h1v1h-1zM16 7h1v1h-1zM5 8h1v1h-1zM16 8h1v1h-1zM5 9h1v1h-1zM16 9h1v1h-1zM5 10h1v1h-1zM8 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM4 12h2v1h-2zM16 12h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM16 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM10 14h2v1h-2zM16 14h1v1h-1zM2 15h2v1h-2zM5 15h1v1h-1zM16 15h1v1h-1zM2 16h2v1h-2zM5 16h1v1h-1zM16 16h1v1h-1zM6 17h1v1h-1zM15 17h1v1h-1zM7 18h1v1h-1zM14 18h1v1h-1zM8 19h6v1h-6zM8 20h2v1h-2zM12 20h2v1h-2z"/>
+<path fill="#93b448" d="M7 6h1v1h-1zM7 8h1v1h-1zM7 9h1v1h-1zM7 10h1v1h-1z"/>
+<path fill="#d99a7c" d="M7 12h1v1h-1zM14 12h1v1h-1z"/>
+<path fill="#d8392b" d="M9 4h4v1h-4zM9 5h4v1h-4z"/>
+<path fill="#9e2219" d="M10 6h2v1h-2z"/>
+<g class="arm-a"><path fill="#27310f" d="M18 7h2v1h-2zM18 8h2v1h-2zM18 9h1v1h-1zM18 10h1v1h-1zM18 11h1v1h-1zM17 12h1v1h-1z"/></g>
+<g class="arm-b"><path fill="#27310f" d="M20 7h2v1h-2zM20 8h2v1h-2zM19 9h1v1h-1zM19 10h1v1h-1zM18 11h1v1h-1zM17 12h1v1h-1z"/></g>
+</svg>
 <h1>Enrico Casas</h1>
+</div>
 <p>I'm a business engineer (Universidad Iberoamericana Puebla) based in Mexico City. I implement software by directing AI coding agents, mostly Claude Code, and I design the checks their work has to pass before I call it done. I also use them for web development and deployment, and I verify production deployments on the server.</p>
 <p>Since 2023 I've managed digital asset portfolios for private clients: rebalancing, risk, client reporting and on-chain operations across nine networks.</p>
 </header>
+
+<hr>
 
 <section aria-labelledby="projects">
 <h2 id="projects">Three projects</h2>
 <p>Claude Code wrote the code for all three and ran the tests and measurements; I chose the problems and directed the work. Each README has the details, including what wasn't verified.</p>
 
-<article>
-<h3><a href="https://github.com/Boyo404/evidence-gate">evidence-gate</a></h3>
+<article class="project">
+<h3>Receipts, Please</h3>
+<p class="repo"><a href="https://github.com/Boyo404/evidence-gate">Boyo404/evidence-gate</a></p>
 <p>A Claude Code hook that sends an agent back when it says "all tests pass" or "fixed" and nothing in that turn checked it. It reads English and Spanish and sends the agent back only once.</p>
 <p>A separate agent that never saw the code wrote 40 adversarial cases from the rules in prose. Blind, the first two versions each got 34 of them right. With the misses read and the missing phrasings added, it gets 39 of 40, no longer a blind number. It hasn't yet caught a genuine false claim in a live session, and it matches phrases, not meaning.</p>
 </article>
 
-<article>
-<h3><a href="https://github.com/Boyo404/agent-routing-evals">agent-routing-evals</a></h3>
+<article class="project">
+<h3>Switchboard</h3>
+<p class="repo"><a href="https://github.com/Boyo404/agent-routing-evals">Boyo404/agent-routing-evals</a></p>
 <p>Measures which subagent or skill Claude Code picks for a request, with real runs and no LLM judge. Each case runs several times because routing isn't deterministic, and each run stops at the first routing decision, because you pay for the decision, not for the work.</p>
 <p>On the repo's demo, a smoke test with three sample agents and eight cases, descriptions that said "Use PROACTIVELY" got 14 of 32 runs right. After a rewrite, my account's usage limit cut the second run off after 17 of 32 runs. All 17 were right, and the changelog runs went from 2 of 8 right to 8 of 8, but the SQL cases and most of the regex ones were never re-measured.</p>
 </article>
 
-<article>
-<h3><a href="https://github.com/Boyo404/job-radar">job-radar</a></h3>
+<article class="project">
+<h3>Truffle Hound</h3>
+<p class="repo"><a href="https://github.com/Boyo404/job-radar">Boyo404/job-radar</a></p>
 <p>A Python command-line tool for my own remote job search. It reads the public JSON job feeds served by the Greenhouse, Lever, Ashby and Workable hiring platforms, scores each posting against keywords you set and flags phrases common in job scams, such as moving the interview to Telegram. It uses only the standard library and needs no login or API key.</p>
 <p>Its 31 tests run offline. The first run against real job boards turned up a bug: postings listed as "North America" counted as open to Mexico, and one was US-only. They're now marked "check country". Keyword matching is still literal, so "New Mexico, USA" counts as Mexico.</p>
 </article>
 </section>
+
+<hr>
 
 <section aria-labelledby="agents">
 <h2 id="agents">How I work with agents</h2>
 <p>I designed the setup I work with: 35 specialized agents, five of them coordinators that chain the specialists, with quality checks between steps. A nightly research job runs unattended in Windows Task Scheduler and writes sourced reports to a knowledge base.</p>
 <p>To check that each task reaches the right agent, I designed a 33-case evaluation suite and had agents build it. Its full run on 26 October 2026, when the setup had 32 agents, got 31 of the 33 cases right in all three repeats (93 of 99 runs). The cases name private projects, so the suite stays private; agent-routing-evals is the public version of its runner.</p>
 </section>
+
+<hr>
 
 <section aria-labelledby="open-source">
 <h2 id="open-source">Open source</h2>
@@ -53,16 +93,26 @@
 <p>Status: open, no reply from the maintainer as of 30 November 2026.</p>
 </section>
 
+<hr>
+
 <section aria-labelledby="stack">
 <h2 id="stack">Stack and languages</h2>
 <p>Python, SQL, REST APIs and API integrations, Git, Claude Code and evals.</p>
 <p>Spanish (native) and English.</p>
 </section>
 
+<hr>
+
 <section aria-labelledby="outside">
 <h2 id="outside">Outside work</h2>
+<div class="pals">
+<img class="mascot olive" src="olive.svg" width="108" height="88" alt="A pixel-art green olive stuffed with red pepper, holding a drop of olive oil">
+<img class="mascot mushroom" src="mushroom.svg" width="80" height="76" alt="A pixel-art white button mushroom">
+</div>
 <p>I'm into good olive oil and fermented foods.</p>
 </section>
+
+<hr>
 
 <section aria-labelledby="contact">
 <h2 id="contact">Contact</h2>
@@ -70,5 +120,18 @@
 </section>
 
 </main>
+
+<footer class="foot">
+<ul class="badges" aria-label="About this site">
+<li class="b-js"><small>no</small><b>JavaScript</b></li>
+<li class="b-track"><small>no</small><b>trackers</b></li>
+<li class="b-fonts"><small>no</small><b>web fonts</b></li>
+<li class="b-build"><small>no</small><b>build step</b></li>
+<li class="b-any"><small>best viewed with</small><b>any browser</b></li>
+</ul>
+<p>Last updated: <time datetime="2026-11-30">30 November 2026</time> · <a href="#top">Back to top</a></p>
+</footer>
+</div>
+
 </body>
 </html>

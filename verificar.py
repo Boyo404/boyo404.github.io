@@ -3,9 +3,12 @@
 Run from anywhere:  py -I verificar.py   (or: python3 -I verificar.py)
 
 It checks three things and exits with a non-zero code if any fails:
-  1. Every internal link and asset in site/*.html points to a file that exists.
+  1. Every internal link and asset in site/**/*.html and site/**/*.svg points
+     to a file that exists.
   2. Every external link is https to an allowed host, or a mailto: address.
-     No <script>, no <iframe>, no author or generator meta tags.
+     No <script>, no <iframe>, no inline event handlers, no author or generator
+     meta tags, no <image> or <use> loading an external URL, and no @import or
+     external url() in *.css files, <style> elements or style="..." attributes.
   3. No blocked term appears, case-insensitively, in any file that git would
      commit (tracked plus untracked, minus .gitignore) or in its path.
 
@@ -31,6 +34,9 @@ TERMS_FILENAME = "blocklist.local.txt"
 ALLOWED_HOSTS = {"github.com"}
 SKIP_DIRS = {".git", "__pycache__"}
 MAILTO_RE = re.compile(r"^mailto:[^@\s/]+@[^@\s/]+\.[a-z]{2,}$", re.IGNORECASE)
+# url(http://...), url(https://...) or url(//...), with or without quotes.
+# A data: URI passes even if it holds xmlns='http://...' inside.
+CSS_EXTERNAL_RE = re.compile(r"url\(\s*['\"]?(https?:)?//")
 
 
 # ---------------------------------------------------------------- terms
@@ -92,15 +98,45 @@ def scan_terms(root: Path, files: list[Path], terms: list[str]) -> list[str]:
 class _PageParser(HTMLParser):
     """Collects link targets, element ids and forbidden tags."""
 
-    URL_ATTRS = {"href", "src", "action", "poster", "data"}
+    # xmlns and xmlns:xlink are namespace names, not links: they are not here.
+    URL_ATTRS = {"href", "xlink:href", "src", "action", "poster", "data"}
+    # SVG elements that load what they point to; an external URL is forbidden.
+    LOADING_TAGS = {"image", "use"}
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.urls: list[str] = []
         self.ids: set[str] = set()
         self.forbidden: list[str] = []
+        self.css: list[str] = []   # <style> contents and style="..." values
+        self._in_style = False
 
     def handle_starttag(self, tag, attrs):
+        self._tag(tag, attrs)
+        if tag == "style":
+            self._in_style = True
+            self.css.append("")
+
+    def handle_startendtag(self, tag, attrs):
+        # A self-closing <style/> (valid in SVG) has no contents to collect.
+        self._tag(tag, attrs)
+
+    def handle_endtag(self, tag):
+        if tag == "style":
+            self._in_style = False
+
+    def handle_data(self, data):
+        if self._in_style:
+            self.css[-1] += data
+
+    def close(self):
+        super().close()
+        # A <style> that is never closed stays in rawdata, but browsers still
+        # apply it, so it is checked like any other CSS.
+        if self._in_style and self.rawdata:
+            self.css[-1] += self.rawdata
+
+    def _tag(self, tag, attrs):
         attrs = dict(attrs)
         if attrs.get("id"):
             self.ids.add(attrs["id"])
@@ -110,11 +146,22 @@ class _PageParser(HTMLParser):
             self.forbidden.append(f'<meta name="{attrs["name"]}">')
         for name, value in attrs.items():
             if name in self.URL_ATTRS and value is not None:
-                self.urls.append(value.strip())
+                url = value.strip()
+                if tag in self.LOADING_TAGS and (urlsplit(url).scheme
+                                                 or url.startswith("//")):
+                    self.forbidden.append(f"external resource in <{tag}>: {url}")
+                else:
+                    self.urls.append(url)
+            if name == "style" and value is not None:
+                self.css.append(value)
             if name.startswith("on"):
                 self.forbidden.append(f"inline event handler {name}=")
 
-    handle_startendtag = handle_starttag
+
+def external_css(text: str) -> bool:
+    """True if CSS text imports or loads anything from outside the site."""
+    text = text.lower()
+    return "@import" in text or bool(CSS_EXTERNAL_RE.search(text))
 
 
 def check_url(url: str, page: Path, site: Path, ids: set[str]) -> str | None:
@@ -157,7 +204,8 @@ def check_site(site: Path) -> list[str]:
     pages = sorted(site.rglob("*.html"))
     if not pages:
         return [f"no HTML files in {site.name}/"]
-    for page in pages:
+    # SVG files go through the same parser and the same rules as HTML.
+    for page in pages + sorted(site.rglob("*.svg")):
         rel = page.relative_to(site).as_posix()
         parser = _PageParser()
         parser.feed(page.read_text(encoding="utf-8"))
@@ -168,9 +216,10 @@ def check_site(site: Path) -> list[str]:
             problem = check_url(url, page, site, parser.ids)
             if problem:
                 problems.append(f"{SITE_DIRNAME}/{rel}: {problem}")
+        if any(external_css(text) for text in parser.css):
+            problems.append(f"{SITE_DIRNAME}/{rel}: external resource in inline CSS")
     for css in sorted(site.rglob("*.css")):
-        text = css.read_text(encoding="utf-8").lower()
-        if "@import" in text or re.search(r"url\(\s*['\"]?(https?:)?//", text):
+        if external_css(css.read_text(encoding="utf-8")):
             problems.append(f"{SITE_DIRNAME}/{css.relative_to(site).as_posix()}: "
                             "external resource in CSS")
     return problems

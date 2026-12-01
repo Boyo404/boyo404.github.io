@@ -1,6 +1,6 @@
 # boyo404.github.io
 
-Source for https://boyo404.github.io: one hand-written HTML page, a 404 page and a stylesheet. No JavaScript, no web fonts, no analytics, no build step.
+Source for https://boyo404.github.io: one HTML page, a 404 page, a stylesheet and two pixel-art SVG images. No JavaScript, no web fonts, no analytics, no build step.
 
 ## Layout
 
@@ -17,7 +17,7 @@ python -I -m unittest discover -s tests -v
 
 On Windows, use `py` instead of `python`. Both commands exit with a non-zero code if anything fails.
 
-`verificar.py` uses only the standard library. It checks that internal links point to files that exist, that external links are https to github.com or mailto, that pages have no scripts or author/generator tags, and that no blocked term appears in any file git would commit. The blocked terms live in `blocklist.local.txt`, one per line, which is ignored by git so the list itself is never published. If that file is missing, the check fails.
+`verificar.py` uses only the standard library. It checks that internal links point to files that exist, that external links are https to github.com or mailto, that pages and SVG images have no scripts, event handlers, iframes, external CSS resources (inline styles included) or author and generator tags, that `<image>` and `<use>` load nothing external, and that no blocked term appears in any file git would commit. The blocked terms live in `blocklist.local.txt`, one per line, which is ignored by git so the list itself is never published. If that file is missing, the check fails.
 
 ## Preview locally
 

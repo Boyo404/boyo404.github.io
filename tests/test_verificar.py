@@ -110,6 +110,117 @@ class LinkTests(SiteCase):
         self.assertTrue(any("external resource in CSS" in p for p in problems))
 
 
+# The tiled background of the real style.css: an SVG in a data URI. It holds
+# xmlns='http://...', which is a namespace name, not a resource to load.
+DATA_URI_BG = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' "
+               "width='24' height='24'%3E%3Cpath fill='%2363733a' d='M5 5h1v1h-1z'/%3E"
+               "%3C/svg%3E\")")
+
+SVG_HEAD = ('<svg xmlns="http://www.w3.org/2000/svg" '
+            'xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 8 8">')
+
+
+class SvgTests(SiteCase):
+
+    def svg(self, body, name="art.svg"):
+        path = self.site / name
+        path.write_text(f"{SVG_HEAD}{body}</svg>", encoding="utf-8")
+        return path
+
+    def test_clean_svg_with_namespaces_passes(self):
+        self.page('<img src="art.svg" alt="">')
+        (self.site / "local.png").write_bytes(b"\x89PNG")
+        self.svg('<title>t</title><g id="dot"><path d="M0 0h1v1h-1z"/></g>'
+                 '<use href="#dot"/><use xlink:href="#dot"/>'
+                 '<image href="local.png" width="1" height="1"/>'
+                 '<a xlink:href="https://github.com/x/y"><path d="M1 1h1v1h-1z"/></a>')
+        self.assertEqual(verificar.check_site(self.site), [])
+
+    def test_svg_forbidden_tags_fail(self):
+        self.page("")
+        self.svg('<script>alert(1)</script>'
+                 '<rect width="1" height="1" onload="x()"/>'
+                 '<foreignObject><iframe src="art.svg"></iframe></foreignObject>')
+        problems = " | ".join(verificar.check_site(self.site))
+        self.assertIn("site/art.svg: forbidden <script> element", problems)
+        self.assertIn("site/art.svg: forbidden inline event handler onload=", problems)
+        self.assertIn("site/art.svg: forbidden <iframe> element", problems)
+
+    def test_svg_links_are_checked(self):
+        self.page("")
+        self.svg('<a href="https://example.com/">a</a>'
+                 '<a xlink:href="javascript:alert(1)">b</a>'
+                 '<a xlink:href="nope.html">c</a>')
+        problems = " | ".join(verificar.check_site(self.site))
+        self.assertIn("site/art.svg: host not allowed (example.com)", problems)
+        self.assertIn("site/art.svg: not https: javascript:", problems)
+        self.assertIn("site/art.svg: missing file: nope.html", problems)
+
+    def test_xlink_href_is_checked_in_html(self):
+        self.page('<svg><a xlink:href="https://example.com/">x</a></svg>')
+        problems = " | ".join(verificar.check_site(self.site))
+        self.assertIn("site/index.html: host not allowed (example.com)", problems)
+
+    def test_image_and_use_with_external_url_fail(self):
+        # github.com is an allowed host for links, but not for loaded resources.
+        self.page('<svg><image href="https://github.com/a.png"/>'
+                  '<use xlink:href="//github.com/s.svg#x"/></svg>')
+        self.svg('<image xlink:href="https://github.com/a.png"/>'
+                 '<use href="https://github.com/s.svg#x"/>')
+        problems = " | ".join(verificar.check_site(self.site))
+        self.assertIn("site/index.html: forbidden external resource in <image>", problems)
+        self.assertIn("site/index.html: forbidden external resource in <use>", problems)
+        self.assertIn("site/art.svg: forbidden external resource in <image>", problems)
+        self.assertIn("site/art.svg: forbidden external resource in <use>", problems)
+
+
+class InlineCssTests(SiteCase):
+
+    def test_external_url_in_style_element_fails(self):
+        self.page("<style>body { background: url(https://example.com/a.png); }</style>")
+        self.assertEqual(verificar.check_site(self.site),
+                         ["site/index.html: external resource in inline CSS"])
+
+    def test_import_in_style_element_fails(self):
+        self.page("<style>@import 'other.css';</style>")
+        self.assertEqual(verificar.check_site(self.site),
+                         ["site/index.html: external resource in inline CSS"])
+
+    def test_external_url_in_style_attribute_fails(self):
+        self.page('<p style="background: url(&quot;//github.com/a.png&quot;)">p</p>')
+        self.assertEqual(verificar.check_site(self.site),
+                         ["site/index.html: external resource in inline CSS"])
+
+    def test_external_url_in_svg_style_fails(self):
+        self.page("")
+        (self.site / "art.svg").write_text(
+            f"{SVG_HEAD}<style>rect {{ fill: url(https://example.com/p.svg#g); }}"
+            "</style></svg>", encoding="utf-8")
+        self.assertEqual(verificar.check_site(self.site),
+                         ["site/art.svg: external resource in inline CSS"])
+
+    def test_data_uri_passes_everywhere(self):
+        attr = DATA_URI_BG.replace('"', "&quot;")
+        self.page(f"<style>body {{ background-image: {DATA_URI_BG}; }}</style>"
+                  f'<p style="background-image: {attr}">p</p>')
+        (self.site / "style.css").write_text(
+            f"body {{ background-image: {DATA_URI_BG}; }}", encoding="utf-8")
+        self.assertEqual(verificar.check_site(self.site), [])
+
+    def test_unclosed_style_element_fails(self):
+        # Browsers apply a <style> that is never closed, so it is checked too.
+        (self.site / "index.html").write_text(
+            "<p>x</p><style>body { background: url(https://example.com/a.png) }",
+            encoding="utf-8")
+        self.assertEqual(verificar.check_site(self.site),
+                         ["site/index.html: external resource in inline CSS"])
+
+    def test_self_closing_style_does_not_swallow_text(self):
+        # <style/> is valid in SVG. Text after it is not CSS.
+        self.page("<svg><style/></svg><p>Read @import and url(//x) in the docs.</p>")
+        self.assertEqual(verificar.check_site(self.site), [])
+
+
 class TermTests(SiteCase):
 
     def test_term_found_case_insensitive_with_line(self):
