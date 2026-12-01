@@ -58,21 +58,24 @@
 
 <article class="project">
 <h3>Receipts, Please</h3>
-<p class="repo"><a href="https://github.com/Boyo404/evidence-gate">Boyo404/evidence-gate</a></p>
+<p class="repo"><a href="https://github.com/Boyo404/evidence-gate">Boyo404/evidence-gate</a><br>
+<a href="https://github.com/Boyo404/evidence-gate/actions/workflows/tests.yml">Tests on GitHub Actions</a></p>
 <p>A Claude Code hook that sends an agent back when it says "all tests pass" or "fixed" and nothing in that turn checked it. It reads English and Spanish and sends the agent back only once.</p>
 <p>A separate agent that never saw the code wrote 40 adversarial cases from the rules in prose. Blind, the first two versions each got 34 of them right. With the misses read and the missing phrasings added, it gets 39 of 40, no longer a blind number. It hasn't yet caught a genuine false claim in a live session, and it matches phrases, not meaning.</p>
 </article>
 
 <article class="project">
 <h3>Switchboard</h3>
-<p class="repo"><a href="https://github.com/Boyo404/agent-routing-evals">Boyo404/agent-routing-evals</a></p>
+<p class="repo"><a href="https://github.com/Boyo404/agent-routing-evals">Boyo404/agent-routing-evals</a><br>
+<a href="https://github.com/Boyo404/agent-routing-evals/actions/workflows/tests.yml">Tests on GitHub Actions</a></p>
 <p>Measures which subagent or skill Claude Code picks for a request, with real runs and no LLM judge. Each case runs several times because routing isn't deterministic, and each run stops at the first routing decision, because you pay for the decision, not for the work.</p>
 <p>On the repo's demo, a smoke test with three sample agents and eight cases, descriptions that said "Use PROACTIVELY" got 14 of 32 runs right. After a rewrite, my account's usage limit cut the second run off after 17 of 32 runs. All 17 were right, and the changelog runs went from 2 of 8 right to 8 of 8, but the SQL cases and most of the regex ones were never re-measured.</p>
 </article>
 
 <article class="project">
 <h3>Truffle Hound</h3>
-<p class="repo"><a href="https://github.com/Boyo404/job-radar">Boyo404/job-radar</a></p>
+<p class="repo"><a href="https://github.com/Boyo404/job-radar">Boyo404/job-radar</a><br>
+<a href="https://github.com/Boyo404/job-radar/actions/workflows/tests.yml">Tests on GitHub Actions</a></p>
 <p>A Python command-line tool for my own remote job search. It reads the public JSON job feeds served by the Greenhouse, Lever, Ashby and Workable hiring platforms, scores each posting against keywords you set and flags phrases common in job scams, such as moving the interview to Telegram. It uses only the standard library and needs no login or API key.</p>
 <p>Its 31 tests run offline. The first run against real job boards turned up a bug: postings listed as "North America" counted as open to Mexico, and one was US-only. They're now marked "check country". Keyword matching is still literal, so "New Mexico, USA" counts as Mexico.</p>
 </article>
