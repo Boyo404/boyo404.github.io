@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges">
+<title>envelope</title>
+<path fill="#4a3826" d="M0 3h16v1h-16zM0 4h2v1h-2zM14 4h2v1h-2zM0 5h1v1h-1zM2 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM3 6h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM4 7h2v1h-2zM10 7h2v1h-2zM15 7h1v1h-1zM0 8h1v1h-1zM6 8h4v1h-4zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM0 11h1v1h-1zM15 11h1v1h-1zM0 12h16v1h-16z"/>
+<path fill="#f6f0e4" d="M2 4h12v1h-12zM1 5h1v1h-1zM3 5h10v1h-10zM14 5h1v1h-1zM1 6h2v1h-2zM4 6h8v1h-8zM13 6h2v1h-2zM1 7h3v1h-3zM6 7h4v1h-4zM12 7h3v1h-3zM1 8h5v1h-5zM10 8h5v1h-5zM1 9h14v1h-14zM1 10h14v1h-14z"/>
+<path fill="#d9cbb0" d="M1 11h14v1h-14z"/>
+</svg>

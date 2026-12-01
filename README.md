@@ -1,6 +1,6 @@
 # boyo404.github.io
 
-Source for https://boyo404.github.io: one HTML page, a 404 page, a stylesheet and two pixel-art SVG images. No JavaScript, no web fonts, no analytics, no build step.
+Source for https://boyo404.github.io: one HTML page, a 404 page, a stylesheet and pixel-art SVG images (two mascots, six section icons, a section rule and a favicon). No JavaScript, no web fonts, no analytics, no build step.
 
 ## Layout
 

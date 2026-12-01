@@ -7,6 +7,7 @@
 <title>Enrico Casas · Software implementation with AI coding agents</title>
 <meta name="description" content="I implement software by directing AI coding agents and design the checks their work must pass. Three public repos, each with what was and wasn't verified.">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to content</a>
@@ -51,7 +52,7 @@
 <hr>
 
 <section aria-labelledby="projects">
-<h2 id="projects">Three projects</h2>
+<h2 id="projects"><img class="icon" src="icon-folder.svg" width="32" height="32" alt="">Three projects</h2>
 <p>Claude Code wrote the code for all three and ran the tests and measurements; I chose the problems and directed the work. Each README has the details, including what wasn't verified.</p>
 
 <article class="project">
@@ -79,7 +80,7 @@
 <hr>
 
 <section aria-labelledby="agents">
-<h2 id="agents">How I work with agents</h2>
+<h2 id="agents"><img class="icon" src="icon-monitor.svg" width="32" height="32" alt="">How I work with agents</h2>
 <p>I designed the setup I work with: 35 specialized agents, five of them coordinators that chain the specialists, with quality checks between steps. A nightly research job runs unattended in Windows Task Scheduler and writes sourced reports to a knowledge base.</p>
 <p>To check that each task reaches the right agent, I designed a 33-case evaluation suite and had agents build it. Its full run on 26 October 2026, when the setup had 32 agents, got 31 of the 33 cases right in all three repeats (93 of 99 runs). The cases name private projects, so the suite stays private; agent-routing-evals is the public version of its runner.</p>
 </section>
@@ -87,7 +88,7 @@
 <hr>
 
 <section aria-labelledby="open-source">
-<h2 id="open-source">Open source</h2>
+<h2 id="open-source"><img class="icon" src="icon-page.svg" width="32" height="32" alt="">Open source</h2>
 <h3><a href="https://github.com/SAT-CFDI/python-satcfdi/issues/103">satcfdi, issue #103: "Make weasyprint an optional extra (e.g. satcfdi[pdf])?"</a></h3>
 <p>The library lists weasyprint as a required dependency, but as far as I can tell only its PDF code uses it. In a clean virtual environment (Windows, Python 3.12, satcfdi 26.11.1, everything but weasyprint), the SAT web service client and the CFDI modules imported fine; the render module and the command-line tool failed. I proposed making weasyprint an optional <code>[pdf]</code> extra and asked before sending a pull request, because anyone who makes PDFs and upgrades without <code>[pdf]</code> would lose PDF output. I ran the check and drafted the issue with Claude Code, and the issue says so.</p>
 <p>Status: open, no reply from the maintainer as of 30 November 2026.</p>
@@ -96,7 +97,7 @@
 <hr>
 
 <section aria-labelledby="stack">
-<h2 id="stack">Stack and languages</h2>
+<h2 id="stack"><img class="icon" src="icon-floppy.svg" width="32" height="32" alt="">Stack and languages</h2>
 <p>Python, SQL, REST APIs and API integrations, Git, Claude Code and evals.</p>
 <p>Spanish (native) and English.</p>
 </section>
@@ -104,7 +105,7 @@
 <hr>
 
 <section aria-labelledby="outside">
-<h2 id="outside">Outside work</h2>
+<h2 id="outside"><img class="icon" src="icon-jar.svg" width="32" height="32" alt="">Outside work</h2>
 <div class="pals">
 <img class="mascot olive" src="olive.svg" width="108" height="88" alt="A pixel-art green olive stuffed with red pepper, holding a drop of olive oil">
 <img class="mascot mushroom" src="mushroom.svg" width="80" height="76" alt="A pixel-art white button mushroom">
@@ -115,7 +116,7 @@
 <hr>
 
 <section aria-labelledby="contact">
-<h2 id="contact">Contact</h2>
+<h2 id="contact"><img class="icon" src="icon-envelope.svg" width="32" height="32" alt="">Contact</h2>
 <address><a href="mailto:enricocwork@gmail.com">enricocwork@gmail.com</a></address>
 </section>
 
