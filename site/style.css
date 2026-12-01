@@ -358,21 +358,20 @@ a:focus-visible {
   justify-content: center;
   width: 5.5rem;
   min-height: 1.9375rem;
-  padding: 0.125rem 0.25rem;
+  padding: 0 0.0625rem;
   border: 1px solid var(--black);
   box-shadow: inset 1px 1px rgba(255, 255, 255, 0.45), inset -1px -1px rgba(0, 0, 0, 0.35);
   font-family: var(--ui);
-  line-height: 1.1;
+  line-height: 1.05;
   text-align: center;
 }
 
 .badges small {
-  font-size: 0.5625rem;
+  font-size: 0.6875rem;
 }
 
 .badges b {
-  font-size: 0.6875rem;
-  letter-spacing: 0.02em;
+  font-size: 0.75rem;
   text-transform: uppercase;
 }
 
@@ -382,9 +381,11 @@ a:focus-visible {
 .b-build { background: #3f4f12; color: #ffffff; }
 .b-any { background: var(--face); color: var(--black); }
 
+/* The longest label: both lines at 11 px, the second in regular weight,
+   so it still fits on one line inside 88x31. */
 .b-any b {
-  font-size: 0.625rem;
-  letter-spacing: 0;
+  font-size: 0.6875rem;
+  font-weight: normal;
 }
 
 /* ---------------------------------------------------------------- small screens */
