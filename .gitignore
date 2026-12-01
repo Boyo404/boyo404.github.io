@@ -1,0 +1,10 @@
+# Local list of blocked terms for verificar.py: never commit it.
+blocklist.local.txt
+*.local.txt
+
+__pycache__/
+*.pyc
+
+.DS_Store
+Thumbs.db
+desktop.ini

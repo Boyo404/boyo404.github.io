@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Enrico Casas · Software implementation with AI coding agents</title>
+<meta name="description" content="I implement software by directing AI coding agents and design the checks their work must pass. Three public repos, each with what was and wasn't verified.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<header>
+<h1>Enrico Casas</h1>
+<p>I'm a business engineer (Universidad Iberoamericana Puebla) based in Mexico City. I implement software by directing AI coding agents, mostly Claude Code, and I design the checks their work has to pass before I call it done. I also use them for web development and deployment, and I verify production deployments on the server.</p>
+<p>Since 2023 I've managed digital asset portfolios for private clients: rebalancing, risk, client reporting and on-chain operations across nine networks.</p>
+</header>
+
+<section aria-labelledby="projects">
+<h2 id="projects">Three projects</h2>
+<p>Claude Code wrote the code for all three and ran the tests and measurements; I chose the problems and directed the work. Each README has the details, including what wasn't verified.</p>
+
+<article>
+<h3><a href="https://github.com/Boyo404/evidence-gate">evidence-gate</a></h3>
+<p>A Claude Code hook that sends an agent back when it says "all tests pass" or "fixed" and nothing in that turn checked it. It reads English and Spanish and sends the agent back only once.</p>
+<p>A separate agent that never saw the code wrote 40 adversarial cases from the rules in prose. Blind, the first two versions each got 34 of them right. With the misses read and the missing phrasings added, it gets 39 of 40, no longer a blind number. It hasn't yet caught a genuine false claim in a live session, and it matches phrases, not meaning.</p>
+</article>
+
+<article>
+<h3><a href="https://github.com/Boyo404/agent-routing-evals">agent-routing-evals</a></h3>
+<p>Measures which subagent or skill Claude Code picks for a request, with real runs and no LLM judge. Each case runs several times because routing isn't deterministic, and each run stops at the first routing decision, because you pay for the decision, not for the work.</p>
+<p>On the repo's demo, a smoke test with three sample agents and eight cases, descriptions that said "Use PROACTIVELY" got 14 of 32 runs right. After a rewrite, my account's usage limit cut the second run off after 17 of 32 runs. All 17 were right, and the changelog runs went from 2 of 8 right to 8 of 8, but the SQL cases and most of the regex ones were never re-measured.</p>
+</article>
+
+<article>
+<h3><a href="https://github.com/Boyo404/job-radar">job-radar</a></h3>
+<p>A Python command-line tool for my own remote job search. It reads the public JSON job feeds served by the Greenhouse, Lever, Ashby and Workable hiring platforms, scores each posting against keywords you set and flags phrases common in job scams, such as moving the interview to Telegram. It uses only the standard library and needs no login or API key.</p>
+<p>Its 31 tests run offline. The first run against real job boards turned up a bug: postings listed as "North America" counted as open to Mexico, and one was US-only. They're now marked "check country". Keyword matching is still literal, so "New Mexico, USA" counts as Mexico.</p>
+</article>
+</section>
+
+<section aria-labelledby="agents">
+<h2 id="agents">How I work with agents</h2>
+<p>I designed the setup I work with: 35 specialized agents, five of them coordinators that chain the specialists, with quality checks between steps. A nightly research job runs unattended in Windows Task Scheduler and writes sourced reports to a knowledge base.</p>
+<p>To check that each task reaches the right agent, I designed a 33-case evaluation suite and had agents build it. Its full run on 26 October 2026, when the setup had 32 agents, got 31 of the 33 cases right in all three repeats (93 of 99 runs). The cases name private projects, so the suite stays private; agent-routing-evals is the public version of its runner.</p>
+</section>
+
+<section aria-labelledby="open-source">
+<h2 id="open-source">Open source</h2>
+<h3><a href="https://github.com/SAT-CFDI/python-satcfdi/issues/103">satcfdi, issue #103: "Make weasyprint an optional extra (e.g. satcfdi[pdf])?"</a></h3>
+<p>The library lists weasyprint as a required dependency, but as far as I can tell only its PDF code uses it. In a clean virtual environment (Windows, Python 3.12, satcfdi 26.11.1, everything but weasyprint), the SAT web service client and the CFDI modules imported fine; the render module and the command-line tool failed. I proposed making weasyprint an optional <code>[pdf]</code> extra and asked before sending a pull request, because anyone who makes PDFs and upgrades without <code>[pdf]</code> would lose PDF output. I ran the check and drafted the issue with Claude Code, and the issue says so.</p>
+<p>Status: open, no reply from the maintainer as of 30 November 2026.</p>
+</section>
+
+<section aria-labelledby="stack">
+<h2 id="stack">Stack and languages</h2>
+<p>Python, SQL, REST APIs and API integrations, Git, Claude Code and evals.</p>
+<p>Spanish (native) and English.</p>
+</section>
+
+<section aria-labelledby="outside">
+<h2 id="outside">Outside work</h2>
+<p>I'm into good olive oil and fermented foods.</p>
+</section>
+
+<section aria-labelledby="contact">
+<h2 id="contact">Contact</h2>
+<address><a href="mailto:enricocwork@gmail.com">enricocwork@gmail.com</a></address>
+</section>
+
+</main>
+</body>
+</html>
