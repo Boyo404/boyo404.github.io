@@ -313,22 +313,59 @@ a:focus-visible {
   100% { opacity: 0; }
 }
 
+/* The mascots stand in pairs, centred, each pair on its own stretch of
+   grooved ground. When the row is too narrow it breaks between the pairs
+   (2 + 2, never 3 + 1), and every row keeps its ground. Side padding on a
+   pair equals half the gap inside it, so on one row the gaps match and
+   the two grounds join into one line. All sprites at 4 px per drawn pixel
+   (width = columns x 0.25rem), 3 px on small screens. */
 .pals {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: flex-end;
-  gap: 1.5rem;
+  row-gap: 1rem;
   margin: 0.5rem 0 1rem;
-  padding: 0 0.5rem;
+}
+
+.pals .pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.5rem 1.5rem;
+  padding: 0 0.75rem;
   border-bottom: 2px groove var(--light);
 }
 
 .pals .olive {
-  width: 6.75rem;
+  width: 6.75rem;      /* 27 columns */
+  /* The olive's grid ends in an empty row; this puts its feet on the
+     ground like the others. */
+  margin-bottom: -0.25rem;
 }
 
 .pals .mushroom {
-  width: 5rem;
+  width: 5rem;         /* 20 columns */
+}
+
+.pals .bicycle {
+  width: 6rem;         /* 24 columns */
+}
+
+.pals .boot {
+  width: 4.5rem;       /* 18 columns */
+}
+
+/* The rule after Outside work: a mountain strip (96x20 px drawing at 2x)
+   standing on the grooved line. It shrinks only when the text is zoomed
+   past the page width. */
+hr.hills {
+  height: 2.5rem;
+  background:
+    url("hills.svg") center bottom / min(12rem, 100%) auto no-repeat,
+    linear-gradient(#a0a0a0 50%, #ececec 50%) left bottom / calc(50% - 6rem) 2px no-repeat,
+    linear-gradient(#a0a0a0 50%, #ececec 50%) right bottom / calc(50% - 6rem) 2px no-repeat;
 }
 
 /* ---------------------------------------------------------------- footer */
@@ -418,6 +455,29 @@ a:focus-visible {
 
   h1 {
     font-size: 2rem;
+  }
+
+  /* Mascots at 3 px per drawn pixel, so all four fit one row at 375 px. */
+  .pals .pair {
+    gap: 0.5rem;
+    padding: 0 0.25rem;
+  }
+
+  .pals .olive {
+    width: 5.0625rem;
+    margin-bottom: -0.1875rem;
+  }
+
+  .pals .mushroom {
+    width: 3.75rem;
+  }
+
+  .pals .bicycle {
+    width: 4.5rem;
+  }
+
+  .pals .boot {
+    width: 3.375rem;
   }
 
   .project {
