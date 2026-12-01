@@ -149,6 +149,13 @@ p {
   margin-bottom: 1.5rem;
 }
 
+/* The line right under the name works as a subtitle. */
+header > .masthead + p {
+  margin-bottom: 1.25rem;
+  font-size: 1.125rem;
+  font-style: italic;
+}
+
 h1 {
   margin: 0;
   font: bold 2.5rem/1.1 var(--ui);
