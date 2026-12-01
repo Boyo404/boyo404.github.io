@@ -6,7 +6,7 @@ Source for https://boyo404.github.io: one hand-written HTML page, a 404 page and
 
 - `site/` is the only folder that gets published.
 - `.github/workflows/static.yml` deploys `site/` to GitHub Pages on every push to `main`. It is the official `pages/static.yml` starter workflow with two changes, noted at the top of the file. In the repository settings, Pages must use "GitHub Actions" as its source.
-- `verificar.py` runs before each commit.
+- `verificar.py` is the check to run by hand before each commit. No git hook runs it.
 
 ## Check before committing
 
@@ -15,7 +15,7 @@ python -I verificar.py
 python -I -m unittest discover -s tests -v
 ```
 
-On Windows, use `py` instead of `python`.
+On Windows, use `py` instead of `python`. Both commands exit with a non-zero code if anything fails.
 
 `verificar.py` uses only the standard library. It checks that internal links point to files that exist, that external links are https to github.com or mailto, that pages have no scripts or author/generator tags, and that no blocked term appears in any file git would commit. The blocked terms live in `blocklist.local.txt`, one per line, which is ignored by git so the list itself is never published. If that file is missing, the check fails.
 
