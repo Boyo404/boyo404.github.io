@@ -340,12 +340,15 @@ a:focus-visible {
 
 .foot p {
   margin: 0.75rem 0 0;
+  text-align: center;
 }
 
-/* 88x31 buttons, drawn in CSS. Sized in rem so they grow with the text. */
+/* 88x31 buttons, drawn in CSS. Sized in rem so they grow with the text.
+   Centred, so a wrapped second row sits under the middle of the first. */
 .badges {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.375rem;
   margin: 0;
   padding: 0;
