@@ -66,9 +66,10 @@ body {
 }
 
 /* Menu bar with in-page anchors. */
-/* Rows always hold the same number of buttons: one column below 18em of
-   menu width, two up to 37em and three from there on. Container queries
-   in em follow both the browser's text size and a zoomed root size. */
+/* One column below 18em of menu width, two up to 37em and three from
+   there on. A last button left alone on its row takes the whole row, so
+   no row ends with a gap. Container queries in em follow both the
+   browser's text size and a zoomed root size. */
 .menu {
   container: menu / inline-size;
   font-size: 1rem;
@@ -109,11 +110,23 @@ body {
   .menu ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .menu li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 @container menu (min-width: 37em) {
   .menu ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .menu li:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .menu li:last-child:nth-child(3n+1) {
+    grid-column: 1 / -1;
   }
 }
 
