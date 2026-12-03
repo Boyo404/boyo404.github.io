@@ -5,7 +5,7 @@ Source for https://boyo404.github.io: one HTML page, a 404 page, a stylesheet an
 ## Layout
 
 - `site/` is the only folder that gets published.
-- `.github/workflows/static.yml` deploys `site/` to GitHub Pages on every push to `main`. It is the official `pages/static.yml` starter workflow with two changes, noted at the top of the file. In the repository settings, Pages must use "GitHub Actions" as its source.
+- `.github/workflows/static.yml` deploys `site/` to GitHub Pages on every push to `main`. It is the official `pages/static.yml` starter workflow with three changes, noted at the top of the file. In the repository settings, Pages must use "GitHub Actions" as its source.
 - `verificar.py` is the check to run by hand before each commit. No git hook runs it.
 
 ## Check before committing

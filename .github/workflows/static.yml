@@ -1,6 +1,7 @@
 # Based on actions/starter-workflows pages/static.yml
 # (commit 22770e21c6986ed08a3aa400bdcc6a9a75ecdaf2, 2026-03-25).
-# Changes: branch set to main, and only the site/ folder is published.
+# Changes: branch set to main, only the site/ folder is published, and a short
+# wait before deploying (artifact listing lag, actions/deploy-pages issue #451).
 name: Deploy static content to Pages
 
 on:
@@ -40,6 +41,9 @@ jobs:
         with:
           # Upload only the site folder
           path: 'site'
+      - name: Wait for the artifact to be listed
+        # deploy-pages can look the artifact up before it is visible (issue #451).
+        run: sleep 20
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
