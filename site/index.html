@@ -103,9 +103,9 @@
 
 <section aria-labelledby="open-source">
 <h2 id="open-source"><img class="icon" src="icon-page.svg" width="32" height="32" alt="">Open source</h2>
-<h3><a href="https://github.com/SAT-CFDI/python-satcfdi/issues/103">satcfdi, issue #103: "Make weasyprint an optional extra (e.g. satcfdi[pdf])?"</a></h3>
-<p>The library lists weasyprint as a required dependency, but as far as I can tell only its PDF code uses it. In a clean virtual environment (Windows, Python 3.12, satcfdi 26.11.1, everything but weasyprint), the SAT web service client and the CFDI modules imported fine; the render module and the command-line tool failed. I proposed making weasyprint an optional <code>[pdf]</code> extra and asked before sending a pull request, because anyone who makes PDFs and upgrades without <code>[pdf]</code> would lose PDF output. I ran the check and drafted the issue with Claude Code, and the issue says so.</p>
-<p>Status: the maintainer said to go ahead with a pull request, and I sent it on 1 December 2026. It was merged on 2 December 2026 (<a href="https://github.com/SAT-CFDI/python-satcfdi/pull/104">pull request #104</a>).</p>
+<h3><a href="https://github.com/SAT-CFDI/python-satcfdi/pull/104">satcfdi, pull request #104 (merged): "Make weasyprint an optional extra (satcfdi[pdf])"</a></h3>
+<p>The library listed weasyprint as a required dependency, but as far as I could tell only its PDF code used it. In a clean virtual environment (Windows, Python 3.12, satcfdi 26.11.1, everything but weasyprint), the SAT web service client and the CFDI modules imported fine; the render module and the command-line tool failed. I proposed making weasyprint an optional <code>[pdf]</code> extra and asked before sending a pull request, because anyone who makes PDFs and upgrades without <code>[pdf]</code> would lose PDF output. I ran the check and drafted the issue with Claude Code, and the issue says so.</p>
+<p>The maintainer said to go ahead in <a href="https://github.com/SAT-CFDI/python-satcfdi/issues/103">issue #103</a>, and I sent the pull request on 1 December 2026. It moved weasyprint to the <code>[pdf]</code> extra, made the PDF functions say what to install when weasyprint is missing, and added a test that checks that the SAT client, CFDI, render, command-line and accounting modules import without weasyprint. The maintainer merged it on 2 December 2026 without asking for changes. Like the issue, the pull request says it was written with Claude Code.</p>
 </section>
 
 <hr>
